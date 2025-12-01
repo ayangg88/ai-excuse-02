@@ -29,4 +29,6 @@ to beat v1 clearly. The rest lost or tied and were dropped.
 
 `main.py` is deterministic and uses only the standard library. It writes the
 single entry line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (86 characters, one
-line, no trailing newline).
+line, no trailing newline), then reads the file back to verify the write
+landed byte-for-byte. If `$MAKEFUN_OUTPUT_DIR` is unset it falls back to a
+local `output/` directory next to `main.py` instead of crashing.
